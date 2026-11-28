@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Env &amp; PoW Check — PayForGPT</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-32.png" alt="PayForGPT" class="brand-icon" width="24" height="24" />
+      <div>
+        <div class="brand-title" data-i18n="appTitle">AI 環境與降智自檢</div>
+        <div class="brand-sub" data-i18n="appSub">純本地零上傳 · PayForGPT 工具</div>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" id="btn-zh-hant" class="lang-btn active">繁體</button>
+      <button type="button" id="btn-zh-hans" class="lang-btn">简体</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" id="tab-env" class="tab-btn active" role="tab" aria-selected="true" data-i18n="tabEnv">出口與環境自檢</button>
+    <button type="button" id="tab-pow" class="tab-btn" role="tab" aria-selected="false" data-i18n="tabPow">PoW 難度解讀</button>
+  </nav>
+
+  <main class="content">
+    <section id="panel-env" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="localSignals">本地瀏覽器與時區線索</h2>
+          <button type="button" id="btn-run-env" class="btn-primary" data-i18n="runCheck">重新檢測</button>
+        </div>
+        <dl class="kv-grid" id="env-kv"></dl>
+        <div id="env-verdict" class="verdict neutral"></div>
+      </div>
+
+      <p class="disclaimer" data-i18n="envDisclaimer">
+        僅提供瀏覽器與網絡線索，不讀取任何帳號密碼、Cookie 或 Session，亦不代表 OpenAI 官方風控結論。
+      </p>
+    </section>
+
+    <section id="panel-pow" class="panel hidden">
+      <div class="card">
+        <h2 class="card-title" data-i18n="powHeading">輸入 PoW difficulty 十六進位值</h2>
+        <p class="card-desc" data-i18n="powDesc">
+          將瀏覽器 Network 面板中看到的 proofofwork.difficulty（例如 0x00ffff、0x001a2b 或 0003f0）貼上，立即於本地解讀校驗強度。
+        </p>
+        <div class="input-row">
+          <input id="pow-input" type="text" placeholder="e.g. 0x00ffff / 001a2b" autocomplete="off" spellcheck="false" />
+          <button type="button" id="btn-parse-pow" class="btn-primary" data-i18n="parseBtn">解讀</button>
+        </div>
+        <div class="samples">
+          <span class="samples-label" data-i18n="sampleLabel">快速範例：</span>
+          <button type="button" class="chip" data-sample="0x01ffff">0x01ffff</button>
+          <button type="button" class="chip" data-sample="0x005200">0x005200</button>
+          <button type="button" class="chip" data-sample="0x001800">0x001800</button>
+          <button type="button" class="chip" data-sample="0x000280">0x000280</button>
+        </div>
+        <div id="pow-result" class="verdict neutral"></div>
+        <div class="meter" aria-hidden="true">
+          <span class="seg" data-seg="1"></span>
+          <span class="seg" data-seg="2"></span>
+          <span class="seg" data-seg="3"></span>
+          <span class="seg" data-seg="4"></span>
+          <span class="seg" data-seg="5"></span>
+        </div>
+      </div>
+      <p class="disclaimer" data-i18n="powDisclaimer">
+        強度分級源自社群經驗參考，不等於官方帳號標記結果；完整 5 道能力探針題請使用網頁版工具。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a id="link-env-web" href="https://payforgpt.com/tools/env-check?lang=zh-hant" target="_blank" rel="noopener noreferrer" data-i18n="linkEnvWeb">網頁版 6 維自檢</a>
+      <a id="link-pow-web" href="https://payforgpt.com/tools/jiangzhi-check?lang=zh-hant" target="_blank" rel="noopener noreferrer" data-i18n="linkPowWeb">完整降智探針</a>
+      <a id="link-hk-guide" href="https://payforgpt.com/zh-hant/region/hong-kong-macau-company-chatgpt-procurement-guide" target="_blank" rel="noopener noreferrer" data-i18n="linkHkGuide">港澳與企業開票</a>
+    </div>
+    <div class="footer-note" data-i18n="footerNote">獨立第三方工具 · 非 OpenAI 官方</div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
