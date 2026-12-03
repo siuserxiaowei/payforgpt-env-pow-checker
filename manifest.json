@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ChatGPT Env & PoW Check — PayForGPT (简/繁双语环境与降智自检)",
-  "short_name": "AI Env Check",
-  "version": "1.0.0",
-  "description": "Local-only bilingual (简体/繁體港澳) network region, timezone consistency & PoW difficulty explainer for ChatGPT users. Zero tracking, zero upload.",
+  "name": "ChatGPT Env & Live PoW Monitor — PayForGPT (简/繁/EN)",
+  "short_name": "AI Env & PoW",
+  "version": "1.1.0",
+  "description": "Local-only live ChatGPT PoW difficulty monitor, exit region & timezone checker with PNG report export. Zero cookies, zero upload.",
   "homepage_url": "https://payforgpt.com/tools/env-check",
   "icons": {
     "16": "icons/icon-16.png",
@@ -12,7 +12,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "AI Env & PoW Check (PayForGPT)",
+    "default_title": "ChatGPT Env & Live PoW Monitor (PayForGPT)",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -21,8 +21,35 @@
       "128": "icons/icon-128.png"
     }
   },
-  "permissions": [],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "https://www.cloudflare.com/cdn-cgi/trace"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content/pow-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "lib/pow-core.js",
+        "content/badge.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
   ]
 }

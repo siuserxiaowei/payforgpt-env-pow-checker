@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Env &amp; PoW Check — PayForGPT</title>
+  <title>ChatGPT Env &amp; Live PoW Monitor — PayForGPT</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img src="icons/icon-32.png" alt="PayForGPT" class="brand-icon" width="24" height="24" />
+      <img src="icons/icon-32.png" alt="PayForGPT" class="brand-icon" width="26" height="26" />
       <div>
-        <div class="brand-title" data-i18n="appTitle">AI 環境與降智自檢</div>
+        <div class="brand-title" data-i18n="appTitle">AI 環境與實時 PoW 監測</div>
         <div class="brand-sub" data-i18n="appSub">純本地零上傳 · PayForGPT 工具</div>
       </div>
     </div>
     <div class="lang-switch" role="group" aria-label="Language switch">
       <button type="button" id="btn-zh-hant" class="lang-btn active">繁體</button>
       <button type="button" id="btn-zh-hans" class="lang-btn">简体</button>
+      <button type="button" id="btn-en" class="lang-btn">EN</button>
     </div>
   </header>
 
@@ -28,9 +29,32 @@
 
   <main class="content">
     <section id="panel-env" class="panel">
+      <div id="live-banner" class="live-banner idle">
+        <div class="live-head">
+          <div class="live-title-wrap">
+            <span id="live-dot" class="live-dot"></span>
+            <span class="live-label" data-i18n="liveBannerTitle">Live ChatGPT PoW</span>
+            <span id="live-age" class="live-age"></span>
+          </div>
+          <button type="button" id="btn-inspect-live" class="live-action hidden" data-i18n="inspectLive">解讀 →</button>
+        </div>
+        <div id="live-body" class="live-body"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <span class="toggle-title" data-i18n="badgeToggleLabel">顯示頁面懸浮燈</span>
+          <span class="toggle-sub" data-i18n="badgeToggleSub">在 chatgpt.com 右下角顯示非侵入式狀態膠囊</span>
+        </div>
+        <label class="switch" aria-label="Toggle floating badge">
+          <input type="checkbox" id="toggle-badge" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title" data-i18n="localSignals">本地瀏覽器與時區線索</h2>
+          <h2 class="card-title" data-i18n="localSignals">本地瀏覽器與出口線索</h2>
           <button type="button" id="btn-run-env" class="btn-primary" data-i18n="runCheck">重新檢測</button>
         </div>
         <dl class="kv-grid" id="env-kv"></dl>
@@ -46,18 +70,20 @@
       <div class="card">
         <h2 class="card-title" data-i18n="powHeading">輸入 PoW difficulty 十六進位值</h2>
         <p class="card-desc" data-i18n="powDesc">
-          將瀏覽器 Network 面板中看到的 proofofwork.difficulty（例如 0x00ffff、0x001a2b 或 0003f0）貼上，立即於本地解讀校驗強度。
+          已支援自動填入 ChatGPT 實時捕獲值，亦可手動貼上 Network 中的 proofofwork.difficulty（如 0x00ffff、000032）本地解讀。
         </p>
         <div class="input-row">
-          <input id="pow-input" type="text" placeholder="e.g. 0x00ffff / 001a2b" autocomplete="off" spellcheck="false" />
+          <input id="pow-input" type="text" placeholder="e.g. 0x00ffff / 000032" autocomplete="off" spellcheck="false" />
           <button type="button" id="btn-parse-pow" class="btn-primary" data-i18n="parseBtn">解讀</button>
         </div>
-        <div class="samples">
+        <div class="samples" id="pow-samples">
           <span class="samples-label" data-i18n="sampleLabel">快速範例：</span>
+          <button type="button" id="chip-use-live" class="chip chip-live hidden"></button>
           <button type="button" class="chip" data-sample="0x01ffff">0x01ffff</button>
           <button type="button" class="chip" data-sample="0x005200">0x005200</button>
           <button type="button" class="chip" data-sample="0x001800">0x001800</button>
           <button type="button" class="chip" data-sample="0x000280">0x000280</button>
+          <button type="button" class="chip" data-sample="000032">000032</button>
         </div>
         <div id="pow-result" class="verdict neutral"></div>
         <div class="meter" aria-hidden="true">
@@ -66,6 +92,10 @@
           <span class="seg" data-seg="3"></span>
           <span class="seg" data-seg="4"></span>
           <span class="seg" data-seg="5"></span>
+        </div>
+        <div class="export-bar">
+          <button type="button" id="btn-export-png" class="btn-outline" data-i18n="exportPng">匯出檢測卡片 (PNG)</button>
+          <span class="export-hint" data-i18n="exportHint">純本地 Canvas 渲染 · 960×540</span>
         </div>
       </div>
       <p class="disclaimer" data-i18n="powDisclaimer">
@@ -83,6 +113,7 @@
     <div class="footer-note" data-i18n="footerNote">獨立第三方工具 · 非 OpenAI 官方</div>
   </footer>
 
+  <script src="lib/pow-core.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
