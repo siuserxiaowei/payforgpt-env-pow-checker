@@ -14,6 +14,7 @@ rm -f "$OUT_ZIP"
 # Bundle strictly runtime extension files (exclude .git, tests, scripts, store-assets, dist, *.md, .DS_Store)
 zip -r -X "$OUT_ZIP" \
   manifest.json \
+  _locales/ \
   popup.html \
   popup.css \
   popup.js \

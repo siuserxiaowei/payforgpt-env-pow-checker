@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "ChatGPT Env & Live PoW Monitor — PayForGPT (简/繁/EN)",
-  "short_name": "AI Env & PoW",
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
   "version": "1.1.0",
-  "description": "Local-only live ChatGPT PoW difficulty monitor, exit region & timezone checker with PNG report export. Zero cookies, zero upload.",
+  "default_locale": "zh_CN",
+  "description": "__MSG_extDesc__",
   "homepage_url": "https://payforgpt.com/tools/env-check",
   "icons": {
     "16": "icons/icon-16.png",
@@ -12,7 +13,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "ChatGPT Env & Live PoW Monitor (PayForGPT)",
+    "default_title": "__MSG_extActionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

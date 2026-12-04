@@ -89,13 +89,15 @@ Provide a local-only network exit checker, passive ChatGPT PoW difficulty monito
 
 ## 6. Edge Add-ons Partner Center Checklist
 
-- **Package Upload**: `dist/payforgpt-env-pow-checker-v1.1.0.zip` (Manifest V3 — natively compatible with both Chrome and Microsoft Edge).
-- **Store Icon (300×300 / 128×128)**: Reuse `icons/icon-128.png` (or upscale cleanly from `icons/icon-128.png` if Partner Center asks for 300×300).
+- **Package Upload**: `dist/payforgpt-env-pow-checker-v1.1.0.zip` (Manifest V3 with built-in `_locales/{zh_CN,zh_TW,en}/messages.json` — automatically localizes store name & short description on both Chrome and Microsoft Edge).
+- **Edge Store Logo (300×300, 24-bit RGB PNG)**: `store-assets/store-logo-300x300.png` (Chrome uses `icons/icon-128.png` automatically).
 - **Screenshots (1280×800, 24-bit RGB PNG)**:
   1. `store-assets/screenshot-1-env-check-1280x800.png` — Live Floating Pill on ChatGPT + Env Check
   2. `store-assets/screenshot-2-pow-check-1280x800.png` — PoW Difficulty Meter + Local PNG Card Export
   3. `store-assets/screenshot-3-trilingual-privacy-1280x800.png` — Trilingual UI (繁/简/EN) & Zero-Cookie Privacy Guarantee
 - **Small Promo Tile (440×280, 24-bit RGB PNG)**:
   - `store-assets/small-promo-tile-440x280.png`
+- **Large / Marquee Promo Tile (1400×560, 24-bit RGB PNG)**:
+  - `store-assets/large-promo-tile-1400x560.png`
 - **Notes for Certification (Edge Partner Center)**:
   > This extension is 100% local and read-only. To test: (1) Open the extension popup to verify Cloudflare trace exit detection, trilingual switcher (繁體 / 简体 / EN), PoW difficulty analyzer, and local PNG card download; (2) Visit `https://chatgpt.com` (logged in or anonymous) to verify the unobtrusive bottom-right Shadow DOM pill displays live PoW status and can be toggled on/off from the popup. Zero user data or credentials are collected or transmitted.

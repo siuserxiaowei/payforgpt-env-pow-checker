@@ -173,4 +173,18 @@ test("manifest.json v1.1.0 schema, strict least-privilege permissions, and refer
   for (const rel of filesToCheck) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Referenced extension file missing: ${rel}`);
   }
+
+  assert.equal(manifest.default_locale, "zh_CN");
+  assert.equal(manifest.name, "__MSG_extName__");
+  assert.equal(manifest.short_name, "__MSG_extShortName__");
+  assert.equal(manifest.description, "__MSG_extDesc__");
+
+  for (const loc of ["zh_CN", "zh_TW", "en"]) {
+    const locFile = path.join(ROOT, "_locales", loc, "messages.json");
+    assert.ok(fs.existsSync(locFile), `Missing locale file: ${loc}`);
+    const msgs = JSON.parse(fs.readFileSync(locFile, "utf8"));
+    assert.ok(msgs.extName.message.length <= 45, `${loc} extName exceeds 45 chars`);
+    assert.ok(msgs.extShortName.message.length <= 12, `${loc} extShortName exceeds 12 chars`);
+    assert.ok(msgs.extDesc.message.length <= 132, `${loc} extDesc exceeds 132 chars`);
+  }
 });

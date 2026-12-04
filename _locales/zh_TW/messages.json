@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ChatGPT 環境與實時降智自檢 — PayForGPT"
+  },
+  "extShortName": {
+    "message": "AI 環境自檢"
+  },
+  "extDesc": {
+    "message": "純本地零上傳！實時監測 ChatGPT PoW 難度綠/黃/紅燈、偵測出口地區與時區一致性，支援匯出 PNG 診斷卡，零 Cookie 讀取。"
+  },
+  "extActionTitle": {
+    "message": "AI 環境與實時 PoW 自檢 (PayForGPT)"
+  }
+}

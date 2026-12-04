@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ChatGPT Env & Live PoW Monitor — PayForGPT"
+  },
+  "extShortName": {
+    "message": "AI Env & PoW"
+  },
+  "extDesc": {
+    "message": "Local-only live ChatGPT PoW difficulty pill, exit region & timezone checker with offline PNG card export. Zero cookies or uploads."
+  },
+  "extActionTitle": {
+    "message": "ChatGPT Env & Live PoW Monitor (PayForGPT)"
+  }
+}
