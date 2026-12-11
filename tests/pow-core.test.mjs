@@ -149,6 +149,7 @@ test("manifest.json v1.1.0 schema, strict least-privilege permissions, and refer
 
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.version, "1.1.0");
+  assert.equal(manifest.update_url, undefined, "Must not hardcode Chrome update_url");
   assert.deepEqual(manifest.permissions, ["storage"]);
   assert.deepEqual(manifest.host_permissions, ["https://www.cloudflare.com/cdn-cgi/trace"]);
 

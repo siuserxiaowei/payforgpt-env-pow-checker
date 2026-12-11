@@ -101,3 +101,27 @@ Provide a local-only network exit checker, passive ChatGPT PoW difficulty monito
   - `store-assets/large-promo-tile-1400x560.png`
 - **Notes for Certification (Edge Partner Center)**:
   > This extension is 100% local and read-only. To test: (1) Open the extension popup to verify Cloudflare trace exit detection, trilingual switcher (繁體 / 简体 / EN), PoW difficulty analyzer, and local PNG card download; (2) Visit `https://chatgpt.com` (logged in or anonymous) to verify the unobtrusive bottom-right Shadow DOM pill displays live PoW status and can be toggled on/off from the popup. Zero user data or credentials are collected or transmitted.
+
+---
+
+## 7. Microsoft Edge Partner Center 专属上架填写字段
+
+- **Search Terms（最多 7 个关键词，建议逐条填入）**：
+  1. `ChatGPT降智检测`
+  2. `ChatGPT PoW`
+  3. `ChatGPT环境自检`
+  4. `OpenAI风控检测`
+  5. `Cloudflare出口检测`
+  6. `ChatGPT Sentinel`
+  7. `PayForGPT`
+- **YouTube Video URL 填写提示**：
+  - **留空，严禁填写带广告/引流或营销风险的 YouTube 链接**。Edge Partner Center 视频链接为选填项，国内访问受限且外链广告检测容易触发退审，直接提交本仓库提供的 1280×800 静态截图与 Promotional Tiles 即可。
+- **`MAIN` World 只读认证说明（提交给 Edge 审核团队的 Technical Justification）**：
+  > **Why `content/pow-hook.js` uses `world: "MAIN"` at `document_start`**:
+  > Standard `ISOLATED` world content scripts cannot observe page-initiated `window.fetch` / `XMLHttpRequest` response payloads. To passively read ChatGPT's Sentinel Proof-of-Work challenge difficulty without requiring invasive `webRequest` or `debugger` permissions, `content/pow-hook.js` runs strictly in read-only passive mode:
+  > 1. It wraps `window.fetch` / `XMLHttpRequest.prototype.open` solely to observe responses whose URL contains `sentinel/chat-requirements` (or `chat-requirements`).
+  > 2. It clones (`response.clone()`) the response without modifying, delaying, or blocking the original request or response.
+  > 3. It extracts **only 4 non-sensitive diagnostic fields** (`proofofwork.difficulty`, `proofofwork.required`, `persona`, `turnstile.required`) and sends them via a local `CustomEvent("pfg-pow-update")` to the `ISOLATED` world UI script (`content/badge.js`).
+  > 4. It **never** reads, inspects, stores, or transmits `Authorization` headers, cookies, `Session JSON`, user prompts, or chat replies, and never communicates with any PayForGPT server.
+- **UTM 流量归因说明**：
+  - 弹窗页脚与页面悬浮胶囊跳转官网工具时，自动通过 `navigator.userAgent.includes("Edg/")` 判断浏览器来源：Microsoft Edge 环境下自动附加 `utm_source=edge_addon`（弹窗为 `utm_medium=extension_popup`，悬浮胶囊为 `utm_medium=content_badge`，`utm_campaign=env_pow_checker`），Chrome 环境下自动附加 `utm_source=chrome_extension`。

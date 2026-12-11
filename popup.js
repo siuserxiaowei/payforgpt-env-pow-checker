@@ -227,18 +227,35 @@
     return dict.hoursAgo(Math.floor(mins / 60));
   }
 
+  function getUtmSource() {
+    return typeof navigator !== "undefined" &&
+      navigator.userAgent &&
+      navigator.userAgent.includes("Edg/")
+      ? "edge_addon"
+      : "chrome_extension";
+  }
+
+  function appendUtm(url, medium = "extension_popup") {
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}utm_source=${getUtmSource()}&utm_medium=${medium}&utm_campaign=env_pow_checker`;
+  }
+
   function updateLinks() {
     const qs = `?lang=${currentLang}`;
-    document.getElementById("link-env-web").href = `https://payforgpt.com/tools/env-check${qs}`;
-    document.getElementById("link-pow-web").href = `https://payforgpt.com/tools/jiangzhi-check${qs}`;
+    document.getElementById("link-env-web").href = appendUtm(
+      `https://payforgpt.com/tools/env-check${qs}`
+    );
+    document.getElementById("link-pow-web").href = appendUtm(
+      `https://payforgpt.com/tools/jiangzhi-check${qs}`
+    );
     const thirdLink = document.getElementById("link-hk-guide");
-    if (currentLang === "zh-hant") {
-      thirdLink.href = "https://payforgpt.com/zh-hant/region/hong-kong-macau-company-chatgpt-procurement-guide";
-    } else if (currentLang === "en") {
-      thirdLink.href = "https://payforgpt.com/qiye-caigou?lang=en";
-    } else {
-      thirdLink.href = "https://payforgpt.com/qiye-caigou";
-    }
+    const thirdBase =
+      currentLang === "zh-hant"
+        ? "https://payforgpt.com/zh-hant/region/hong-kong-macau-company-chatgpt-procurement-guide"
+        : currentLang === "en"
+          ? "https://payforgpt.com/qiye-caigou?lang=en"
+          : "https://payforgpt.com/qiye-caigou";
+    thirdLink.href = appendUtm(thirdBase);
   }
 
   function applyLang() {

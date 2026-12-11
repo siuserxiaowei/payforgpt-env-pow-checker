@@ -402,8 +402,14 @@
 
     shadow.getElementById("pfg-hint").textContent = t.hint;
     const link = shadow.getElementById("pfg-link");
+    const utmSource =
+      typeof navigator !== "undefined" &&
+      navigator.userAgent &&
+      navigator.userAgent.includes("Edg/")
+        ? "edge_addon"
+        : "chrome_extension";
     link.textContent = t.probes;
-    link.href = `https://payforgpt.com/tools/jiangzhi-check?lang=${currentLang}`;
+    link.href = `https://payforgpt.com/tools/jiangzhi-check?lang=${currentLang}&utm_source=${utmSource}&utm_medium=content_badge&utm_campaign=env_pow_checker`;
     shadow.getElementById("pfg-hide").textContent = t.hide;
   }
 
